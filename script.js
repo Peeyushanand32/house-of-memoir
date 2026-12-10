@@ -51,29 +51,44 @@ document.addEventListener('DOMContentLoaded', () => {
 // 1. Mobile Navigation Menu Toggle
 // ==========================================
 function initMobileMenu() {
-  const toggleBtns = document.querySelectorAll('[data-mobile-menu-toggle]');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const closeBtn = document.getElementById('close-mobile-menu');
+  const toggle = document.querySelector('[data-mobile-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  const close = document.getElementById('close-mobile-menu');
 
-  if (!mobileMenu) return;
+  if (!toggle || !menu || !close) return;
 
-  toggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      mobileMenu.classList.remove('hidden');
-      mobileMenu.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    });
+  const desktop = window.matchMedia('(min-width: 1051px)');
+  const pageRegions = document.querySelectorAll('.skip-link, .site-header, main, .site-footer');
+  let previousOverflow = '';
+
+  toggle.addEventListener('click', () => {
+    previousOverflow = document.body.style.overflow;
+    menu.hidden = false;
+    menu.classList.remove('hidden');
+    toggle.setAttribute('aria-expanded', 'true');
+    pageRegions.forEach(region => { region.inert = true; });
+    document.body.style.overflow = 'hidden';
+    close.focus();
   });
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeMenu);
+  function closeMenu(restoreFocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    menu.classList.add('hidden');
+    toggle.setAttribute('aria-expanded', 'false');
+    pageRegions.forEach(region => { region.inert = false; });
+    document.body.style.overflow = previousOverflow;
+    if (restoreFocus) toggle.focus();
   }
 
-  function closeMenu() {
-    mobileMenu.classList.add('hidden');
-    mobileMenu.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
+  close.addEventListener('click', () => closeMenu(true));
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu(true);
+  });
+  menu.querySelector('[data-open-manuscript-modal]').addEventListener('click', () => closeMenu(true));
+  desktop.addEventListener('change', event => {
+    if (event.matches) closeMenu(false);
+  });
 }
 
 // ==========================================
@@ -241,8 +256,8 @@ function nextStep(step) {
   const ind2 = document.getElementById('step-2-indicator');
   const ind3 = document.getElementById('step-3-indicator');
 
-  if (ind2 && step >= 2) ind2.classList.replace('bg-gray-200', 'bg-[#1978e5]');
-  if (ind3 && step >= 3) ind3.classList.replace('bg-gray-200', 'bg-[#1978e5]');
+  if (ind2 && step >= 2) ind2.classList.replace('bg-gray-200', 'bg-[#31624e]');
+  if (ind3 && step >= 3) ind3.classList.replace('bg-gray-200', 'bg-[#31624e]');
 }
 
 function prevStep(step) {
@@ -255,8 +270,8 @@ function prevStep(step) {
   const ind2 = document.getElementById('step-2-indicator');
   const ind3 = document.getElementById('step-3-indicator');
 
-  if (ind3 && step < 3) ind3.classList.replace('bg-[#1978e5]', 'bg-gray-200');
-  if (ind2 && step < 2) ind2.classList.replace('bg-[#1978e5]', 'bg-gray-200');
+  if (ind3 && step < 3) ind3.classList.replace('bg-[#31624e]', 'bg-gray-200');
+  if (ind2 && step < 2) ind2.classList.replace('bg-[#31624e]', 'bg-gray-200');
 }
 
 function initPageForms() {
@@ -468,13 +483,13 @@ function filterCategory(category, btnElement) {
   const buttons = document.querySelectorAll('[data-filter-btn]');
 
   buttons.forEach(btn => {
-    btn.classList.remove('bg-[#1978e5]', 'text-white', 'shadow-sm');
+    btn.classList.remove('bg-[#31624e]', 'text-white', 'shadow-sm');
     btn.classList.add('text-gray-700', 'bg-transparent', 'hover:bg-gray-200');
   });
 
   if (btnElement) {
     btnElement.classList.remove('text-gray-700', 'bg-transparent', 'hover:bg-gray-200');
-    btnElement.classList.add('bg-[#1978e5]', 'text-white', 'shadow-sm');
+    btnElement.classList.add('bg-[#31624e]', 'text-white', 'shadow-sm');
   }
 
   cards.forEach(card => {
@@ -501,8 +516,8 @@ function initCalendarPicker() {
 
   days.forEach(day => {
     day.addEventListener('click', () => {
-      days.forEach(d => d.classList.remove('bg-[#1978e5]', 'text-white', 'font-bold'));
-      day.classList.add('bg-[#1978e5]', 'text-white', 'font-bold');
+      days.forEach(d => d.classList.remove('bg-[#31624e]', 'text-white', 'font-bold'));
+      day.classList.add('bg-[#31624e]', 'text-white', 'font-bold');
       selectedCalendarDay = day.innerText.trim();
     });
   });
@@ -510,11 +525,11 @@ function initCalendarPicker() {
   slots.forEach(slot => {
     slot.addEventListener('click', () => {
       slots.forEach(s => {
-        s.classList.remove('bg-[#1978e5]', 'text-white', 'font-bold');
+        s.classList.remove('bg-[#31624e]', 'text-white', 'font-bold');
         s.classList.add('border', 'border-gray-300', 'text-gray-800');
       });
       slot.classList.remove('border', 'border-gray-300', 'text-gray-800');
-      slot.classList.add('bg-[#1978e5]', 'text-white', 'font-bold');
+      slot.classList.add('bg-[#31624e]', 'text-white', 'font-bold');
       selectedTimeSlot = slot.innerText.trim();
     });
   });
@@ -578,16 +593,16 @@ function initAllDropzones() {
 
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[#1978e5]', 'bg-[#1978e5]/10');
+      dropzone.classList.add('border-[#31624e]', 'bg-[#31624e]/10');
     });
 
     dropzone.addEventListener('dragleave', () => {
-      dropzone.classList.remove('border-[#1978e5]', 'bg-[#1978e5]/10');
+      dropzone.classList.remove('border-[#31624e]', 'bg-[#31624e]/10');
     });
 
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#1978e5]', 'bg-[#1978e5]/10');
+      dropzone.classList.remove('border-[#31624e]', 'bg-[#31624e]/10');
       if (e.dataTransfer.files.length > 0) {
         fileInput.files = e.dataTransfer.files;
         const file = e.dataTransfer.files[0];
@@ -644,7 +659,7 @@ function initSupportChat() {
     if (!chatMessages) return;
     const msgDiv = document.createElement('div');
     msgDiv.className = isUser
-      ? 'bg-[#1978e5] text-white p-3 rounded-2xl rounded-tr-none text-xs ml-auto max-w-[85%] shadow-sm leading-relaxed'
+      ? 'bg-[#31624e] text-white p-3 rounded-2xl rounded-tr-none text-xs ml-auto max-w-[85%] shadow-sm leading-relaxed'
       : 'bg-white text-gray-800 p-3 rounded-2xl rounded-tl-none border border-gray-200 text-xs mr-auto max-w-[85%] shadow-sm leading-relaxed';
     msgDiv.innerText = text;
     chatMessages.appendChild(msgDiv);
@@ -738,10 +753,10 @@ function showToast(message, duration = 6000) {
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'toast-notification';
-    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#000613] text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-scale-up text-sm font-medium border border-[#1978e5]/40 max-w-[92vw] md:max-w-md';
+    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#152d25] text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-scale-up text-sm font-medium border border-[#31624e]/40 max-w-[92vw] md:max-w-md';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `<span class="material-symbols-outlined text-[#1978e5] text-2xl flex-shrink-0">check_circle</span><div class="leading-snug">${message}</div>`;
+  toast.innerHTML = `<span class="material-symbols-outlined text-[#31624e] text-2xl flex-shrink-0">check_circle</span><div class="leading-snug">${message}</div>`;
   toast.style.display = 'flex';
 
   if (window._toastTimer) clearTimeout(window._toastTimer);
@@ -843,7 +858,7 @@ function renderDynamicGallery(items) {
 
   const catBadges = {
     'galas': { name: 'Author Galas', badge: 'bg-[#c59b27]/90 text-black' },
-    'launches': { name: 'Book Launches', badge: 'bg-[#1978e5] text-white' },
+    'launches': { name: 'Book Launches', badge: 'bg-[#31624e] text-white' },
     'workshops': { name: 'Workshops', badge: 'bg-emerald-600 text-white' },
     'exhibitions': { name: 'Exhibitions', badge: 'bg-purple-600 text-white' }
   };
@@ -877,7 +892,7 @@ function renderDynamicGallery(items) {
           </div>
 
           <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <span class="w-12 h-12 rounded-full bg-[#1978e5] text-white flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform">
+            <span class="w-12 h-12 rounded-full bg-[#31624e] text-white flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform">
               <span class="material-symbols-outlined text-2xl">fullscreen</span>
             </span>
           </div>
@@ -899,12 +914,12 @@ function renderDynamicGallery(items) {
 window.filterGallery = function(category, btnElement) {
   // Update active state of filter buttons
   document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
-    btn.classList.remove('active', 'bg-[#1978e5]', 'text-white', 'shadow-md');
+    btn.classList.remove('active', 'bg-[#31624e]', 'text-white', 'shadow-md');
     btn.classList.add('text-gray-300');
   });
 
   if (btnElement) {
-    btnElement.classList.add('active', 'bg-[#1978e5]', 'text-white', 'shadow-md');
+    btnElement.classList.add('active', 'bg-[#31624e]', 'text-white', 'shadow-md');
     btnElement.classList.remove('text-gray-300');
   }
 
@@ -973,12 +988,12 @@ async function initDynamicPortfolio() {
             <div class="p-6 flex-grow flex flex-col justify-between">
               <div>
                 <h3 class="font-display text-xl font-bold text-gray-900 mb-1">${book.title}</h3>
-                <p class="text-xs text-[#1978e5] font-semibold mb-3">by ${book.author}</p>
+                <p class="text-xs text-[#31624e] font-semibold mb-3">by ${book.author}</p>
                 <p class="text-sm text-gray-600 line-clamp-3">${book.description || ''}</p>
               </div>
               <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center text-xs">
                 <span class="text-gray-500">${book.format || 'Hardcover & Ebook'}</span>
-                <span class="font-bold text-[#1978e5]">${book.badge || 'Published'}</span>
+                <span class="font-bold text-[#31624e]">${book.badge || 'Published'}</span>
               </div>
             </div>
           </div>
@@ -992,7 +1007,7 @@ async function initDynamicPortfolio() {
         homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No featured publications currently listed.</div>`;
       } else {
         homeGrid.innerHTML = previewBooks.map(book => `
-          <div class="book-card bg-[#f9f9ff] rounded-2xl overflow-hidden border border-gray-200 flex flex-col shadow-sm">
+          <div class="book-card bg-[#f6f2e9] rounded-2xl overflow-hidden border border-gray-200 flex flex-col shadow-sm">
             <div class="h-64 bg-gray-900 overflow-hidden relative">
               <img src="${book.image}" alt="${book.title}" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" loading="lazy"/>
               <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider text-gray-900">${book.category}</span>
@@ -1000,7 +1015,7 @@ async function initDynamicPortfolio() {
             <div class="p-6 flex-grow flex flex-col justify-between">
               <div>
                 <h3 class="font-display text-xl font-bold text-gray-900 mb-1">${book.title}</h3>
-                <p class="text-xs text-[#1978e5] font-semibold mb-3">by ${book.author}</p>
+                <p class="text-xs text-[#31624e] font-semibold mb-3">by ${book.author}</p>
                 <p class="text-xs text-gray-600 line-clamp-2">${book.description || ''}</p>
               </div>
             </div>
@@ -1064,11 +1079,11 @@ async function initDynamicTestimonials() {
             </blockquote>
           </div>
           <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
-            <img src="${item.image}" alt="${item.author}" class="${isFeatured ? 'w-14 h-14' : 'w-12 h-12'} rounded-full object-cover border-2 border-[#1978e5]"/>
+            <img src="${item.image}" alt="${item.author}" class="${isFeatured ? 'w-14 h-14' : 'w-12 h-12'} rounded-full object-cover border-2 border-[#31624e]"/>
             <div>
               <div class="font-bold text-gray-900 ${isFeatured ? 'text-base' : 'text-sm'}">${item.author}</div>
               <div class="text-xs text-gray-500">${item.book ? `Author of <i>${item.book}</i>` : (item.titleBadge || 'Author')}</div>
-              ${item.genreTag ? `<div class="mt-1 inline-block bg-[#1978e5]/10 text-[#1978e5] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${item.genreTag}</div>` : ''}
+              ${item.genreTag ? `<div class="mt-1 inline-block bg-[#31624e]/10 text-[#31624e] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${item.genreTag}</div>` : ''}
             </div>
           </div>
         </div>
@@ -1119,9 +1134,9 @@ async function initDynamicServices() {
         srvGrid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No publishing services listed yet.</div>`;
       } else {
         srvGrid.innerHTML = filteredServices.map(srv => `
-          <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm flex flex-col justify-between hover:border-[#1978e5] transition-colors">
+          <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm flex flex-col justify-between hover:border-[#31624e] transition-colors">
             <div>
-              <div class="w-14 h-14 rounded-2xl bg-[#1978e5]/10 text-[#1978e5] flex items-center justify-center mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-[#31624e]/10 text-[#31624e] flex items-center justify-center mb-6">
                 <span class="material-symbols-outlined text-3xl">${srv.icon || 'rate_review'}</span>
               </div>
               <h3 class="font-display text-2xl font-bold text-gray-900 mb-3">${srv.title}</h3>
@@ -1129,12 +1144,12 @@ async function initDynamicServices() {
               <ul class="space-y-2 text-sm text-gray-700 mb-8">
                 ${(srv.deliverables || []).map(d => `
                   <li class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-sm text-[#1978e5]">check_circle</span> ${d}
+                    <span class="material-symbols-outlined text-sm text-[#31624e]">check_circle</span> ${d}
                   </li>
                 `).join('')}
               </ul>
             </div>
-            <button data-open-manuscript-modal class="w-full py-3 bg-gray-50 border border-gray-200 text-gray-900 font-semibold text-sm rounded hover:bg-[#1978e5] hover:text-white transition-colors">
+            <button data-open-manuscript-modal class="w-full py-3 bg-gray-50 border border-gray-200 text-gray-900 font-semibold text-sm rounded hover:bg-[#31624e] hover:text-white transition-colors">
               ${srv.ctaText || 'Request Assessment'}
             </button>
           </div>
@@ -1147,21 +1162,21 @@ async function initDynamicServices() {
       pkgGrid.innerHTML = filteredPackages.map(pkg => {
         const isPopular = pkg.badge === 'Most Popular';
         return `
-          <div class="bg-white/5 rounded-2xl p-8 border ${isPopular ? 'border-2 border-[#1978e5] relative shadow-2xl scale-105 bg-white/10' : 'border-white/10'} flex flex-col justify-between">
-            ${isPopular ? '<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#1978e5] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</span>' : ''}
+          <div class="bg-white/5 rounded-2xl p-8 border ${isPopular ? 'border-2 border-[#31624e] relative shadow-2xl scale-105 bg-white/10' : 'border-white/10'} flex flex-col justify-between">
+            ${isPopular ? '<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#31624e] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</span>' : ''}
             <div>
               <h3 class="font-display text-2xl font-bold mb-2">${pkg.name}</h3>
               <p class="text-xs text-gray-400 mb-6">${pkg.subtitle || ''}</p>
-              <div class="text-3xl font-bold text-[#1978e5] mb-6">${pkg.price} <span class="text-xs text-gray-400 font-normal">one-time</span></div>
+              <div class="text-3xl font-bold text-[#e3c391] mb-6">${pkg.price} <span class="text-xs text-gray-400 font-normal">one-time</span></div>
               <ul class="space-y-3 text-xs text-gray-300 mb-8">
                 ${(pkg.features || []).map(f => `
                   <li class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-sm text-[#1978e5]">check</span> ${f}
+                    <span class="material-symbols-outlined text-sm text-[#e3c391]">check</span> ${f}
                   </li>
                 `).join('')}
               </ul>
             </div>
-            <a href="appointment.html" class="w-full py-3 bg-[#1978e5] text-white text-center font-semibold text-xs rounded hover:bg-blue-600 transition-colors shadow-lg">Select Package</a>
+            <a href="appointment.html" class="w-full py-3 bg-[#31624e] text-white text-center font-semibold text-xs rounded hover:bg-[#234737] transition-colors shadow-lg">Select Package</a>
           </div>
         `;
       }).join('');
@@ -1195,17 +1210,6 @@ async function initDynamicServices() {
 // ==========================================
 // 13. Hero Video Controller & Dynamic Customization
 // ==========================================
-window.toggleHeroVideoMute = function() {
-  const vid = document.getElementById('hero-main-video');
-  const icon = document.getElementById('hero-mute-icon');
-  if (!vid) return;
-
-  vid.muted = !vid.muted;
-  if (icon) {
-    icon.innerText = vid.muted ? 'volume_off' : 'volume_up';
-  }
-};
-
 async function initDynamicHeroVideo() {
   const vid = document.getElementById('hero-main-video');
   if (!vid) return;
@@ -1221,16 +1225,15 @@ async function initDynamicHeroVideo() {
       document.getElementById('hero-tag-text').innerText = config.heroTag;
     }
 
-    if (config.heroVideo && config.heroVideo !== 'hero-video.mp4') {
-      const srcEl = vid.querySelector('source');
-      if (srcEl) {
-        srcEl.src = config.heroVideo;
-      } else {
-        vid.src = config.heroVideo;
-      }
-      if (config.heroPoster) vid.poster = config.heroPoster;
+    if (config.heroPoster && config.heroPoster !== vid.getAttribute('poster')) {
+      vid.poster = config.heroPoster;
+    }
+
+    const source = vid.querySelector('source');
+    if (config.heroVideo && config.heroVideo !== 'hero-video.mp4' &&
+        config.heroVideo !== source?.getAttribute('src')) {
+      vid.src = config.heroVideo;
       vid.load();
-      vid.play().catch(() => {});
     }
   } catch (e) {
     // Ignore, defaults to pre-configured source in HTML

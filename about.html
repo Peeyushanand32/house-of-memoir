@@ -13,17 +13,17 @@
     rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2.3" />
   <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
       theme: {
         extend: {
           colors: {
-            "background": "#f9f9ff",
+            "background": "#f6f2e9",
             "on-background": "#1a1b20",
-            "primary": "#1978e5",
-            "heritage-navy": "#000613"
+            "primary": "#31624e",
+            "heritage-navy": "#152d25"
           },
           fontFamily: {
             display: ["Playfair Display", "serif"],
@@ -42,101 +42,49 @@
 
 <body class="bg-background text-on-background antialiased flex flex-col min-h-screen font-sans">
 
-  <!-- Fixed Top Navigation Bar -->
-  <header
-    class="bg-white/95 backdrop-blur-md sticky top-0 w-full z-50 border-b border-gray-200/80 shadow-sm transition-all duration-300">
-    <div
-      class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
-
-      <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-3.5 group">
-        <img src="logo.png" alt="The House of Memoir Logo"
-          class="h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
-        <div class="flex flex-col justify-center">
-          <span
-            class="font-display text-2xl font-bold text-[#c59b27] leading-none tracking-tight group-hover:text-[#1978e5] transition-colors">House
-            of Memoir</span>
-          <span class="text-[10px] tracking-[0.2em] uppercase mt-1 font-bold text-gray-900">WHERE LEGACIES ARE
-            WRITTEN</span>
-        </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <img src="logo.png" alt="" width="44" height="44" />
+        <span>The House of Memoir</span>
       </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-2 lg:gap-3 font-sans text-sm font-semibold">
-        <a href="index.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all">Home</a>
-        <a href="about.html"
-          class="bg-[#1978e5]/10 text-[#1978e5] font-bold px-3.5 py-2 rounded-xl border border-[#1978e5]/20 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-base">info</span>
-          About
-        </a>
-        <a href="services.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all">Services</a>
-        <a href="portfolio.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all">Portfolio</a>
-        <a href="gallery.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all flex items-center gap-1">
-          <span class="material-symbols-outlined text-base text-[#c59b27]">photo_library</span> Gallery
-        </a>
-        <a href="testimonials.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all">Testimonials</a>
-        <a href="appointment.html"
-          class="text-gray-700 hover:text-[#1978e5] hover:bg-gray-100/80 px-3 py-2 rounded-xl transition-all">Appointment/Query</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Books</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="appointment.html">Consultation</a>
       </nav>
-
-      <!-- Header Action Button -->
-      <div class="hidden md:flex items-center gap-3">
-        <button data-open-manuscript-modal
-          class="font-sans font-semibold text-xs uppercase tracking-wider bg-[#1978e5] text-white px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-all shadow-md active:scale-95 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-base">upload_file</span>
-          Submit Manuscript
-        </button>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button data-mobile-menu-toggle
-        class="md:hidden text-gray-900 p-2 focus:outline-none hover:text-[#1978e5] transition-colors">
-        <span class="material-symbols-outlined text-3xl">menu</span>
-      </button>
+      <button type="button" data-open-manuscript-modal class="editorial-button header-submit">Submit Manuscript</button>
+      <button type="button" class="menu-toggle" data-mobile-menu-toggle aria-controls="mobile-menu" aria-expanded="false">Menu</button>
     </div>
   </header>
 
-  <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu"
-    class="fixed inset-0 z-50 bg-[#000613]/95 backdrop-blur-lg hidden flex-col justify-between p-6 text-white transition-all">
-    <div class="flex justify-between items-center border-b border-white/10 pb-4">
-      <div class="flex items-center gap-3">
-        <img src="logo.png" alt="The House of Memoir Logo" class="h-10 w-auto object-contain"/>
-        <span class="font-display text-xl font-bold">The House of Memoir</span>
-      </div>
-      <button id="close-mobile-menu" class="text-white p-2">
-        <span class="material-symbols-outlined text-3xl">close</span>
-      </button>
+  <div id="mobile-menu" class="site-drawer hidden" hidden>
+    <div class="site-drawer-heading">
+      <span>The House of Memoir</span>
+      <button type="button" id="close-mobile-menu" class="menu-toggle">Close</button>
     </div>
-    <div class="flex flex-col gap-6 font-display text-2xl py-8">
-      <a href="index.html" class="hover:text-[#1978e5] transition-colors">Home</a>
-      <a href="about.html" class="text-[#1978e5] font-bold">About Us</a>
-      <a href="services.html" class="hover:text-[#1978e5] transition-colors">Services</a>
-      <a href="portfolio.html" class="hover:text-[#1978e5] transition-colors">Portfolio</a>
-      <a href="gallery.html" class="hover:text-[#1978e5] transition-colors flex items-center gap-2">
-        <span class="material-symbols-outlined text-xl text-[#c59b27]">photo_library</span> Company Gallery
-      </a>
-      <a href="testimonials.html" class="hover:text-[#1978e5] transition-colors">Testimonials</a>
-      <a href="appointment.html" class="hover:text-[#1978e5] transition-colors">Appointment/Query</a>
-    </div>
-    <div class="pt-6 border-t border-white/10 flex flex-col gap-4">
-      <button data-open-manuscript-modal
-        class="w-full bg-[#1978e5] text-white py-3.5 rounded font-sans font-semibold text-center">
-        Submit Manuscript
-      </button>
-    </div>
+    <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Books</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="testimonials.html">Reviews</a>
+        <a href="appointment.html">Consultation</a>
+    </nav>
+    <button type="button" data-open-manuscript-modal class="editorial-button">Submit Manuscript</button>
   </div>
 
-  <main class="flex-grow">
+  <main id="main-content" class="flex-grow">
     <!-- Hero Section -->
     <section
       class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-20 pb-12 text-center animate-fade-in-up">
-      <span class="text-xs font-bold uppercase tracking-widest text-[#1978e5]">Our Publishing Heritage</span>
+      <span class="text-xs font-bold uppercase tracking-widest text-[#31624e]">Our Publishing Heritage</span>
       <h1 class="font-display text-4xl md:text-6xl font-bold text-gray-900 mt-2">About Us – The House of Memoir</h1>
     </section>
 
@@ -164,7 +112,7 @@
             at every step.
           </p>
           <div
-            class="p-4 rounded-xl bg-[#1978e5]/5 border-l-4 border-[#1978e5] text-gray-900 font-medium text-sm leading-relaxed">
+            class="p-4 rounded-xl bg-[#31624e]/5 border-l-4 border-[#31624e] text-gray-900 font-medium text-sm leading-relaxed">
             At The House of Memoir, we don't just write stories; we preserve memories, celebrate journeys, and create
             legacies that last for generations.
           </div>
@@ -176,32 +124,32 @@
     <section class="bg-white py-20 border-t border-gray-200 px-margin-mobile md:px-margin-desktop mt-12">
       <div class="max-w-container-max mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-16">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#1978e5]">Leadership & Editorial Board</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#31624e]">Leadership & Editorial Board</span>
           <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mt-2">Guided by Senior Editors & Literary
             Critics</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
-              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#1978e5]" />
+              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#31624e]" />
             <h3 class="font-display text-xl font-bold text-gray-900">Evelyn Vance</h3>
-            <p class="text-xs font-semibold text-[#1978e5] uppercase tracking-wider mb-2">Editor-in-Chief</p>
+            <p class="text-xs font-semibold text-[#31624e] uppercase tracking-wider mb-2">Editor-in-Chief</p>
             <p class="text-sm text-gray-600">Former Penguin Random House senior acquisition editor with 20+ years of
               literary fiction experience.</p>
           </div>
           <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center">
             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#1978e5]" />
+              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#31624e]" />
             <h3 class="font-display text-xl font-bold text-gray-900">Jonathan Hayes</h3>
-            <p class="text-xs font-semibold text-[#1978e5] uppercase tracking-wider mb-2">Head of Archival Design</p>
+            <p class="text-xs font-semibold text-[#31624e] uppercase tracking-wider mb-2">Head of Archival Design</p>
             <p class="text-sm text-gray-600">Award-winning book designer specializing in typography, leather binding,
               and collector editions.</p>
           </div>
           <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center">
             <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
-              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#1978e5]" />
+              alt="Editor" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-[#31624e]" />
             <h3 class="font-display text-xl font-bold text-gray-900">Dr. Clara Thorne</h3>
-            <p class="text-xs font-semibold text-[#1978e5] uppercase tracking-wider mb-2">Global Distribution Director
+            <p class="text-xs font-semibold text-[#31624e] uppercase tracking-wider mb-2">Global Distribution Director
             </p>
             <p class="text-sm text-gray-600">Oversees retail partnerships across North America, Europe, Asia-Pacific,
               and institutional archives.</p>
@@ -212,12 +160,12 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white w-full pt-16 pb-8 text-gray-800 border-t border-gray-200">
+  <footer class="site-footer bg-white w-full pt-16 pb-8 text-gray-800 border-t border-gray-200">
     <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="flex flex-col gap-4">
         <a href="index.html" class="flex items-center gap-3">
           <img src="logo.png" alt="The House of Memoir Logo" class="h-10 w-auto object-contain" />
-          <span class="font-display text-xl font-bold text-[#c59b27]">The House of Memoir</span>
+          <span class="font-display text-xl font-bold text-[#8b642d]">The House of Memoir</span>
         </a>
         <p class="text-xs text-gray-600 leading-relaxed">
           Crafting literary excellence for the modern era. Dedicated to high-contrast editorial craft, author
@@ -226,23 +174,23 @@
       </div>
       <div class="flex flex-col gap-3">
         <h4 class="font-bold text-xs uppercase tracking-wider text-gray-900 mb-1">Navigation</h4>
-        <a href="index.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Home</a>
-        <a href="about.html" class="text-sm text-gray-600 hover:text-[#1978e5]">About Us</a>
-        <a href="services.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Services & Pricing</a>
-        <a href="portfolio.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Publications Portfolio</a>
-        <a href="gallery.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Company Events Gallery</a>
+        <a href="index.html" class="text-sm text-gray-600 hover:text-[#31624e]">Home</a>
+        <a href="about.html" class="text-sm text-gray-600 hover:text-[#31624e]">About Us</a>
+        <a href="services.html" class="text-sm text-gray-600 hover:text-[#31624e]">Services & Pricing</a>
+        <a href="portfolio.html" class="text-sm text-gray-600 hover:text-[#31624e]">Publications Portfolio</a>
+        <a href="gallery.html" class="text-sm text-gray-600 hover:text-[#31624e]">Company Events Gallery</a>
       </div>
       <div class="flex flex-col gap-3">
         <h4 class="font-bold text-xs uppercase tracking-wider text-gray-900 mb-1">For Authors</h4>
-        <a href="appointment.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Manuscript Submission</a>
-        <a href="appointment.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Schedule Consultation</a>
-        <a href="testimonials.html" class="text-sm text-gray-600 hover:text-[#1978e5]">Author Reviews</a>
+        <a href="appointment.html" class="text-sm text-gray-600 hover:text-[#31624e]">Manuscript Submission</a>
+        <a href="appointment.html" class="text-sm text-gray-600 hover:text-[#31624e]">Schedule Consultation</a>
+        <a href="testimonials.html" class="text-sm text-gray-600 hover:text-[#31624e]">Author Reviews</a>
       </div>
       <div class="flex flex-col gap-3">
         <h4 class="font-bold text-xs uppercase tracking-wider text-gray-900 mb-1">Editorial Office</h4>
         <p class="text-sm text-gray-600">205, Shubham Business Tower, Sipri Bazar,<br />Jhansi - 284003</p>
         <p class="text-sm text-gray-600">Email: info@thehouseofmemoir.com</p>
-        <p class="text-sm text-[#1978e5] font-semibold"><a href="tel:+916386313299" class="hover:underline">+91 6386313299</a></p>
+        <p class="text-sm text-[#31624e] font-semibold"><a href="tel:+916386313299" class="hover:underline">+91 6386313299</a></p>
         <a href="https://www.instagram.com/houseofmemoir.global?igsi=emRqbzhvNHQ5cjJ6" target="_blank"
           rel="noopener noreferrer"
           class="text-xs text-gray-600 hover:text-pink-600 flex items-center gap-1.5 transition-colors mt-0.5 font-medium">
@@ -260,7 +208,7 @@
     <div
       class="max-w-container-max mx-auto px-margin-desktop mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <p>© 2026 The House of Memoir Publishing House. All rights reserved.</p>
-      <a href="admin.html" class="hover:text-[#1978e5] flex items-center gap-1 transition-colors">
+      <a href="admin.html" class="hover:text-[#31624e] flex items-center gap-1 transition-colors">
         <span class="material-symbols-outlined text-xs">admin_panel_settings</span> Editorial Portal
       </a>
     </div>
@@ -270,7 +218,7 @@
   <div id="manuscript-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
     <div
       class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-gray-200 animate-scale-up">
-      <div class="bg-[#000613] text-white p-6 flex justify-between items-center">
+      <div class="bg-[#152d25] text-white p-6 flex justify-between items-center">
         <div>
           <h3 class="font-display text-2xl font-bold">Manuscript Submission</h3>
           <p class="text-xs text-gray-400">Direct editorial review process</p>
@@ -283,11 +231,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Author Name *</label>
-            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#1978e5] text-sm" placeholder="Full Legal Name"/>
+            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#31624e] text-sm" placeholder="Full Legal Name"/>
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
-            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#1978e5] text-sm" placeholder="author@example.com"/>
+            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#31624e] text-sm" placeholder="author@example.com"/>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -296,16 +244,16 @@
               <span>WhatsApp Number *</span>
               <span class="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5"><span class="material-symbols-outlined text-xs">chat</span> Instant Receipt</span>
             </label>
-            <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#1978e5] text-sm" placeholder="+91 98765 43210"/>
+            <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#31624e] text-sm" placeholder="+91 98765 43210"/>
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Working Title</label>
-            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#1978e5] text-sm" placeholder="Book Title"/>
+            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#31624e] text-sm" placeholder="Book Title"/>
           </div>
         </div>
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Genre *</label>
-          <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#1978e5] text-sm">
+          <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-[#31624e] text-sm">
             <option value="Memoir">Memoir & Biography</option>
             <option value="Fiction">Literary Fiction</option>
             <option value="Historical">Historical Non-Fiction</option>
@@ -315,12 +263,12 @@
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Synopsis</label>
           <textarea rows="3"
-            class="w-full px-3 py-2 border border-gray-300 rounded focus:border-[#1978e5] text-sm resize-none"
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:border-[#31624e] text-sm resize-none"
             placeholder="Brief summary of your manuscript..."></textarea>
         </div>
         <div id="manuscript-dropzone"
-          class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-[#1978e5] cursor-pointer transition-colors">
-          <span class="material-symbols-outlined text-4xl text-[#1978e5]">upload_file</span>
+          class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-[#31624e] cursor-pointer transition-colors">
+          <span class="material-symbols-outlined text-4xl text-[#31624e]">upload_file</span>
           <p class="text-sm font-semibold text-gray-800 mt-1">Upload Manuscript File (.pdf, .doc, .docx)</p>
           <p id="file-upload-status" class="text-xs text-gray-500 mt-1">Click to browse or drag and drop file here</p>
           <input type="file" id="manuscript-file-input" class="hidden" accept=".pdf,.doc,.docx" />
@@ -329,7 +277,7 @@
           <button type="button" onclick="document.getElementById('manuscript-modal').classList.add('hidden')"
             class="px-5 py-2.5 text-sm text-gray-600 hover:text-gray-800">Cancel</button>
           <button type="submit"
-            class="bg-[#1978e5] text-white px-6 py-2.5 rounded font-semibold text-sm hover:bg-blue-700 shadow-md">Submit
+            class="bg-[#31624e] text-white px-6 py-2.5 rounded font-semibold text-sm hover:bg-[#234737] shadow-md">Submit
             Application</button>
         </div>
       </form>
@@ -346,11 +294,11 @@
     </a>
 
     <!-- Support Chat Trigger Button -->
-    <button id="support-chat-btn" class="bg-[#1978e5] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open Editorial Concierge Chat">
+    <button id="support-chat-btn" class="bg-[#31624e] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open Editorial Concierge Chat">
       <span class="material-symbols-outlined text-2xl">chat</span>
     </button>
     <div id="support-chat-window" class="hidden absolute bottom-[72px] right-0 z-50 max-h-[85vh] w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex-col">
-      <div class="bg-[#000613] text-white p-4 flex justify-between items-center">
+      <div class="bg-[#152d25] text-white p-4 flex justify-between items-center">
         <div class="flex items-center gap-2">
           <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
           <div>
@@ -371,10 +319,10 @@
       <!-- Quick Topic Chips -->
       <div class="bg-gray-100/90 border-b border-gray-200 px-3 py-2 flex gap-1.5 overflow-x-auto text-[10px]">
         <a href="https://www.instagram.com/houseofmemoir.global?igsi=emRqbzhvNHQ5cjJ6" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 text-white font-medium px-2.5 py-1 rounded-full text-[10px] flex items-center gap-1 hover:opacity-90 transition-opacity">📸 Instagram</a>
-        <button onclick="sendQuickChat('royalties')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#1978e5] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">💰 100% Royalty</button>
-        <button onclick="sendQuickChat('submission')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#1978e5] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">📖 Guidelines</button>
-        <button onclick="sendQuickChat('timeline')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#1978e5] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">⏳ Timeline</button>
-        <button onclick="sendQuickChat('contact')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#1978e5] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">📍 Office</button>
+        <button onclick="sendQuickChat('royalties')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#31624e] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">💰 100% Royalty</button>
+        <button onclick="sendQuickChat('submission')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#31624e] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">📖 Guidelines</button>
+        <button onclick="sendQuickChat('timeline')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#31624e] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">⏳ Timeline</button>
+        <button onclick="sendQuickChat('contact')" class="shrink-0 bg-white hover:bg-blue-50 hover:text-[#31624e] border border-gray-200 px-2 py-1 rounded-full text-gray-700 transition-colors">📍 Office</button>
       </div>
 
       <!-- Chat Messages Scroll Area -->
@@ -386,15 +334,15 @@
 
       <!-- Chat Input Box -->
       <div class="p-3 bg-white border-t border-gray-200 flex gap-2">
-        <input type="text" id="chat-input" placeholder="Type a question or email address..." class="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#1978e5]"/>
-        <button id="chat-send-btn" class="bg-[#1978e5] hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center">
+        <input type="text" id="chat-input" placeholder="Type a question or email address..." class="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#31624e]"/>
+        <button id="chat-send-btn" class="bg-[#31624e] hover:bg-[#234737] text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center">
           <span class="material-symbols-outlined text-sm">send</span>
         </button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=2.2"></script>
+  <script src="script.js?v=2.3"></script>
 </body>
 
 </html>
